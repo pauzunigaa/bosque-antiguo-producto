@@ -35,3 +35,16 @@ build/
 ### Oracle Wallet (contiene credenciales sensibles) ###
 wallet/
 src/main/resources/wallet/
+
+# Configuracion local y credenciales (no versionar)
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+Wallet_*/
+Wallet_*.zip
+*.p12
+*.sso
+*.jks
