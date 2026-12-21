@@ -31,3 +31,17 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Configuracion local y credenciales (no versionar)
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+wallet/
+Wallet_*/
+Wallet_*.zip
+*.p12
+*.sso
+*.jks
