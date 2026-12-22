@@ -10,7 +10,7 @@
 
 ## Descripción
 
-Este repositorio forma parte de Bosque Antiguo, un proyecto de comercio electrónico organizado en microservicios. El servicio concentra la lógica de productos, categorías y stock, exponiendo una API REST consumible desde aplicaciones cliente.
+Durante mi formación como Analista Programador participé en el desarrollo de Bosque Antiguo, un comercio electrónico organizado en microservicios. Mi aporte se centró en el dominio de productos. En este repositorio se encuentra el servicio que concentra la lógica de productos, categorías e inventario y expone una API REST para ser consumida desde el frontend u otros servicios.
 
 ## Funcionalidades del microservicio
 
@@ -85,9 +85,9 @@ git clone https://github.com/pauzunigaa/bosque-antiguo-producto.git
 cd bosque-antiguo-producto
 ```
 
-### Configuración segura de la base de datos
+### Configuración de la base de datos
 
-Este servicio utiliza Oracle. La conexión se configura fuera del repositorio mediante estas variables de entorno obligatorias:
+El servicio utiliza Oracle. Para mantener la configuración de acceso separada del código, la conexión se define mediante estas variables de entorno:
 
 | Variable | Valor que debes proporcionar |
 | --- | --- |
@@ -97,11 +97,9 @@ Este servicio utiliza Oracle. La conexión se configura fuera del repositorio me
 
 En IntelliJ IDEA abre **Run → Edit Configurations**, selecciona la aplicación Spring Boot y agrega las tres variables en **Environment variables**. No compartas ni versiones una configuración de ejecución que incluya secretos. También puedes definirlas en el entorno del sistema o de tu plataforma de despliegue. Las variables `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD` de Spring Boot pueden sobrescribir directamente estas propiedades.
 
-Una vez configurada la conexión, inicia el servicio con `./mvnw spring-boot:run` (Linux/macOS) o `.\mvnw.cmd spring-boot:run` (Windows). Si utilizas un archivo `.env`, recuerda que Spring Boot no lo carga automáticamente: configúralo mediante tu IDE o gestor de entorno.
+Spring Boot no carga automáticamente archivos `.env`; las variables deben definirse en el entorno o mediante la configuración de ejecución del IDE.
 
-No publiques contraseñas, archivos locales de configuración ni archivos de Wallet. Si una credencial se compartió anteriormente, revócala o rótala en la base de datos.
-
-**No versionar credenciales, tokens ni archivos de wallet.**
+Las credenciales, los tokens y los archivos Wallet deben mantenerse fuera del control de versiones. Si una credencial fue expuesta anteriormente, debe rotarse o revocarse.
 
 Linux/macOS:
 
@@ -131,9 +129,11 @@ En Windows, usar `.\mvnw.cmd` en lugar de `./mvnw`. Las pruebas pueden requerir 
 - [Frontend React](https://github.com/pauzunigaa/bosque-antiguo-react)
 - [Repositorio del proyecto Bosque Antiguo](https://github.com/pauzunigaa/bosque-antiguo)
 
-## Contexto profesional
+## Mi participación
 
-Proyecto desarrollado en equipo durante la formación de Analista Programador. Participación de Paulina Zúñiga en Bosque Antiguo, con foco en desarrollo web y el dominio de productos. Las funcionalidades y dependencias descritas representan el alcance técnico del microservicio colaborativo, no una atribución exclusiva de su implementación.
+Trabajé principalmente en el microservicio de productos durante el desarrollo colaborativo de Bosque Antiguo. Este proyecto me permitió aplicar Java y Spring Boot, estructurar una API REST y conectar la lógica de negocio con Oracle. Las funcionalidades descritas corresponden al alcance del servicio desarrollado en equipo.
+
+[Ver el caso de estudio en mi portafolio](https://paulina-zuniga.vercel.app/proyectos/bosque-antiguo/).
 
 <!-- Sugerencia de documentación: una vez obtenidas capturas reales y autorizadas,
 subir docs/images/swagger.png y docs/images/architecture.png y enlazarlas aquí.
